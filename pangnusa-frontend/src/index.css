@@ -6,8 +6,6 @@
 }
 
 :root {
-  font-family: 'IBM Plex Sans', Arial, sans-serif;
-  line-height: 1.5;
   color: #1e293b;
   background: #f6f8fa;
   font-synthesis: none;
@@ -16,12 +14,7 @@
 }
 
 body {
-  margin: 0;
   min-width: 320px;
-}
-
-button, input, select {
-  font: inherit;
 }
 
 :focus-visible {
