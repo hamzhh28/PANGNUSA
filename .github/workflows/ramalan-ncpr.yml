@@ -1,6 +1,7 @@
 name: Ramalan NCPR
 
-# Menghitung ulang ramalan NCPR dan memperbarui pangnusa-frontend/public/ncpr_2027.json setiap kali dataset di-push, atau dijalankan manual dari tab Actions.
+# Menghitung ulang ramalan NCPR dan data mentah per kabupaten (pangnusa-frontend/public/ncpr_2027.json dan data_daerah.json)
+# setiap kali dataset di-push, atau dijalankan manual dari tab Actions.
 # Model tidak dilatih ulang di sini (MUAT_BOBOT=1): bobot run Colab resmi di pangnusa-backend/hasil/ yang dipakai, supaya angkanya sama dengan Colab. Melatih ulang dilakukan di Colab.
 on:
   workflow_dispatch:
@@ -8,6 +9,8 @@ on:
     branches: [main]
     paths:
       - pangnusa-backend/dataset_gabungan_kabupaten.csv
+      - pangnusa-backend/tetangga.json
+      - pangnusa-backend/buat_data_daerah.py
 
 permissions:
   contents: write
@@ -40,11 +43,14 @@ jobs:
           --ExecutePreprocessor.timeout=-1 --ExecutePreprocessor.kernel_name=python3
           Kelompok_6_FT_Transformer_v2.ipynb
 
+      - name: Buat data_daerah.json
+        run: python buat_data_daerah.py
+
       # Push dari GITHUB_TOKEN tidak memicu workflow lagi, jadi tidak terjadi loop
-      - name: Simpan ncpr_2027.json
+      - name: Simpan hasil
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add ../pangnusa-frontend/public/ncpr_2027.json
-          git diff --cached --quiet || git commit -m "Perbarui ncpr_2027.json (GitHub Actions)"
+          git add ../pangnusa-frontend/public/ncpr_2027.json ../pangnusa-frontend/public/data_daerah.json
+          git diff --cached --quiet || git commit -m "Perbarui ncpr_2027.json dan data_daerah.json (GitHub Actions)"
           git push
