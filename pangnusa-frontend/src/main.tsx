@@ -12,3 +12,6 @@ createRoot(document.getElementById('root')!).render(
     </BrowserRouter>
   </StrictMode>
 )
+
+// PWA: hanya di build produksi, supaya cache tidak mengganggu saat pengembangan.
+if ('serviceWorker' in navigator && import.meta.env.PROD) navigator.serviceWorker.register('/sw.js')
