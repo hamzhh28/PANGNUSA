@@ -34,15 +34,26 @@ function Baris({ label, nilai, catatan, tingkat }: { label: string; nilai: strin
 }
 
 /** Batang kecukupan, skala 0–200%; garis hitam = 100% kebutuhan. */
-function Batang({ label, ncpr }: { label: string; ncpr: number }) {
+function Batang({ label, ncpr, ramalan = false }: { label: string; ncpr: number; ramalan?: boolean }) {
+  const warna = ncpr >= 1 ? '#D16B73' : '#23865C'
   return (
-    <li>
-      <div className="flex justify-between text-[13px]">
-        <span className="text-[#3F596B]">{label}</span>
+    <li className={ramalan ? 'border-t border-dashed border-[#D5DEE5] pt-4' : undefined}>
+      <div className="flex items-center justify-between text-[13px]">
+        <span className="text-[#3F596B]">
+          {label}
+          {ramalan && <span className="ml-2 rounded-full bg-[#EEF2F5] px-2 py-0.5 text-[11px] font-semibold text-[#526778]">Ramalan</span>}
+        </span>
         <span className="font-bold tabular-nums text-[#142B3B]">{formatKecukupan(ncpr)}</span>
       </div>
       <div className="relative mt-1.5 h-2.5 rounded-full bg-[#EEF2F5]" aria-hidden="true">
-        <div className="h-full rounded-full" style={{ width: `${Math.min(200, 100 / ncpr) / 2}%`, backgroundColor: ncpr >= 1 ? '#D16B73' : '#23865C' }} />
+        <div
+          className="h-full rounded-full"
+          style={{
+            width: `${Math.min(200, 100 / ncpr) / 2}%`,
+            // Batang ramalan bergaris supaya beda dari data resmi.
+            background: ramalan ? `repeating-linear-gradient(135deg, ${warna} 0 5px, ${warna}55 5px 9px)` : warna,
+          }}
+        />
         <div className="absolute -top-1 -bottom-1 left-1/2 w-0.5 bg-[#142B3B]" />
       </div>
     </li>
@@ -54,15 +65,15 @@ function DariTahunKeTahun({ k }: { k: NCPRKabupaten }) {
     ['FSVA 2024', k.ncpr_resmi?.['FSVA 2024']],
     ['FSVA 2025', k.ncpr_resmi?.['FSVA 2025']],
     ['FSVA 2026', k.ncpr_resmi?.['FSVA 2026']],
-    ['FSVA 2027 (ramalan)', k.diramal ? k.ncpr_ramalan : null],
+    ['FSVA 2027', k.diramal ? k.ncpr_ramalan : null],
   ]
   return (
     <Kartu className="p-5">
       <Judul>Dari tahun ke tahun</Judul>
       <ul className="mt-4 space-y-4">
-        {baris.map(([label, n]) => typeof n === 'number' && n > 0 && <Batang key={label} label={label} ncpr={n} />)}
+        {baris.map(([label, n]) => typeof n === 'number' && n > 0 && <Batang key={label} label={label} ncpr={n} ramalan={label === 'FSVA 2027'} />)}
       </ul>
-      <p className="mt-4 text-[12px] text-[#7A8C9B]">Garis hitam = 100%, pas dengan kebutuhan.</p>
+      <p className="mt-4 text-[12px] text-[#7A8C9B]">Garis hitam = 100%, pas dengan kebutuhan. Batang bergaris = ramalan.</p>
     </Kartu>
   )
 }
