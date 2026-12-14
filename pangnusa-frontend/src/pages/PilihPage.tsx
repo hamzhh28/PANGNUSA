@@ -82,7 +82,7 @@ export default function PilihPage() {
 
   return (
     <div className="min-h-screen bg-[#F6F8FA] text-[#1E293B]">
-      <header className="relative overflow-hidden bg-gradient-to-br from-[#0A8C99] via-[#087F8C] to-[#0B5560] text-white">
+      <header className="relative overflow-hidden bg-gradient-to-br from-[#0A6B5D] via-[#06594D] to-[#03463B] text-white">
         <img src="/logo.png" alt="" className="pointer-events-none absolute -right-12 top-10 w-56 opacity-10 brightness-0 invert" />
         <div className="relative mx-auto max-w-[560px] px-5 pt-6 pb-24">
           <div className="flex items-center justify-between">
@@ -121,7 +121,7 @@ export default function PilihPage() {
           <button
             type="button"
             onClick={pakaiLokasi}
-            className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-[#087F8C] px-4 py-3 text-[14px] font-semibold text-white hover:bg-[#066A75]"
+            className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-[#06594D] px-4 py-3 text-[14px] font-semibold text-white hover:bg-[#03463B]"
           >
             <LocateFixed size={17} aria-hidden="true" /> Pakai lokasi HP
           </button>
