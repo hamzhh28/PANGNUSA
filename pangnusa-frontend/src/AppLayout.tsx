@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Calculator, House, Info, Search, Sprout } from 'lucide-react'
+import { Calculator, House, Info, Search } from 'lucide-react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import { useNcprData } from './data/ncpr'
 import { useDaerahku } from './data/daerah'
@@ -28,7 +28,7 @@ export default function AppLayout() {
       <header className="sticky top-0 z-30 border-b border-[#E2E8F0] bg-white/95 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-[1100px] items-center gap-8 px-4 sm:px-6">
           <Link to="/" className="flex items-center gap-2 text-[17px] font-bold tracking-wide text-[#087F8C]">
-            <Sprout size={22} aria-hidden="true" /> PANGNUSA
+            <img src="/logo.png" alt="" className="size-7" /> PANGNUSA
           </Link>
           <nav aria-label="Menu utama" className="hidden gap-1 md:flex">
             {MENU.map((m) => (
