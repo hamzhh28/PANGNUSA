@@ -46,7 +46,7 @@ export default function PilihPage() {
 
   function pilih(kode: number) {
     simpanDaerahku(kode)
-    navigate('/')
+    navigate('/daerahku')
   }
 
   function pakaiLokasi() {
@@ -75,7 +75,7 @@ export default function PilihPage() {
           <p className="flex items-center gap-2 text-[17px] font-bold tracking-wide text-[#087F8C]">
             <Sprout size={22} aria-hidden="true" /> PANGNUSA
           </p>
-          {sudahPilih && <Link to="/" className="text-[13px] font-semibold text-[#087F8C] hover:underline">Batal</Link>}
+          {sudahPilih && <Link to="/daerahku" className="text-[13px] font-semibold text-[#087F8C] hover:underline">Batal</Link>}
         </div>
 
         <h1 className="mt-8 text-[26px] font-bold tracking-tight text-[#142B3B]">Kamu tinggal di mana?</h1>

@@ -5,7 +5,7 @@ import { useNcprData } from './data/ncpr'
 import { useDaerahku } from './data/daerah'
 
 const MENU = [
-  { to: '/', label: 'Daerahku', icon: House },
+  { to: '/daerahku', label: 'Daerahku', icon: House },
   { to: '/kalkulator', label: 'Kalkulator', icon: Calculator },
   { to: '/jelajahi', label: 'Jelajahi', icon: Search },
   { to: '/tentang', label: 'Tentang', icon: Info },
