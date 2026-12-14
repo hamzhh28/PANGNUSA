@@ -65,7 +65,7 @@ export default function KalkulatorPage() {
             Biaya memakai harga beras medium rata-rata {k.provinsi} (Rp{angka(harga)}/kg, Agustus 2025–Juli 2026, PIHPS Bank Indonesia).
           </p>
         )}
-        {!kode && <p className="mt-3 text-[12px] text-[#7A8C9B]"><Link to="/pilih" className="font-semibold text-[#087F8C]">Pilih daerahmu</Link> untuk melihat perkiraan biaya.</p>}
+        {!kode && <p className="mt-3 text-[12px] text-[#7A8C9B]"><Link to="/" className="font-semibold text-[#087F8C]">Pilih daerahmu</Link> untuk melihat perkiraan biaya.</p>}
       </Kartu>
 
       <p className="mt-5 rounded-2xl bg-[#EEF2F5] p-4 text-[13px] leading-6 text-[#526778]">
