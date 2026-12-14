@@ -43,7 +43,7 @@ export default function AppLayout() {
             ))}
           </nav>
           {daerah && (
-            <Link to="/pilih" className="ml-auto max-w-[55%] truncate rounded-lg border border-[#D5DEE5] px-3 py-1.5 text-[13px] font-semibold text-[#142B3B] hover:bg-[#F1F5F8]">
+            <Link to="/" className="ml-auto max-w-[55%] truncate rounded-lg border border-[#D5DEE5] px-3 py-1.5 text-[13px] font-semibold text-[#142B3B] hover:bg-[#F1F5F8]">
               {daerah.nama} · ganti
             </Link>
           )}

@@ -1,9 +1,10 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef } from 'react'
 import { Link, useSearchParams } from 'react-router'
+import Halaman from '../components/Halaman'
 import { useNcprData } from '../data/ncpr'
 import { formatKecukupan, ncprUtama, statusAwam, STATUS_AWAM, type StatusAwam } from '../data/daerah'
 
-const PAGE_SIZE = 25
+const PER_HALAMAN = 10
 const STATUS: StatusAwam[] = ['perlu_diperhatikan', 'membaik', 'belum_cukup', 'cukup']
 const URUTAN = { kurang: 'Paling kurang dulu', cukup: 'Paling cukup dulu', az: 'A–Z' } as const
 type Urutan = keyof typeof URUTAN
@@ -14,9 +15,9 @@ const aktif = (ya: boolean) => (ya ? 'border-[#142B3B] bg-[#142B3B] text-white' 
 export default function JelajahiPage() {
   const { data, loading, error } = useNcprData()
   const [params, setParams] = useSearchParams()
-  const [tampil, setTampil] = useState(PAGE_SIZE)
+  const daftarRef = useRef<HTMLUListElement>(null)
 
-  // Filter disimpan di URL supaya tetap sama saat kembali dari halaman kabupaten.
+  // Filter dan halaman disimpan di URL supaya tetap sama saat kembali dari halaman kabupaten.
   const cari = params.get('cari') ?? ''
   const provinsi = params.get('provinsi') ?? ''
   const status = STATUS.find((s) => s === params.get('status')) ?? null
@@ -28,9 +29,14 @@ export default function JelajahiPage() {
       const baru = new URLSearchParams(p)
       if (nilai) baru.set(kunci, nilai)
       else baru.delete(kunci)
+      if (kunci !== 'hal') baru.delete('hal')   // filter berubah: kembali ke halaman 1
       return baru
     }, { replace: true })
-    setTampil(PAGE_SIZE)
+  }
+
+  function keHalaman(h: number) {
+    ubah('hal', h ? String(h + 1) : null)
+    daftarRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
   const semua = useMemo(
@@ -48,6 +54,8 @@ export default function JelajahiPage() {
       if (a.n == null || b.n == null) return (a.n == null ? 1 : 0) - (b.n == null ? 1 : 0)
       return urutan === 'kurang' ? b.n - a.n : a.n - b.n
     })
+  const jumlahHalaman = Math.ceil(hasil.length / PER_HALAMAN)
+  const hal = Math.min(Math.max(0, (Number(params.get('hal')) || 1) - 1), Math.max(0, jumlahHalaman - 1))
 
   if (loading) return <p role="status" className="py-12 text-center text-[13px] text-[#64748B]">Memuat daftar kabupaten…</p>
   if (error) return <p role="alert" className="text-[13px] text-[#A33A42]">Data gagal dimuat: {error}</p>
@@ -86,8 +94,8 @@ export default function JelajahiPage() {
         ))}
       </div>
 
-      <ul className="mt-5 divide-y divide-[#E8EDF1] rounded-2xl border border-[#E2E8F0] bg-white">
-        {hasil.slice(0, tampil).map(({ k, n, s }) => (
+      <ul ref={daftarRef} className="mt-5 scroll-mt-20 divide-y divide-[#E8EDF1] rounded-2xl border border-[#E2E8F0] bg-white">
+        {hasil.slice(hal * PER_HALAMAN, (hal + 1) * PER_HALAMAN).map(({ k, n, s }) => (
           <li key={k.kode_bps}>
             <Link to={`/kabupaten/${k.kode_bps}`} className="flex items-center justify-between gap-3 px-4 py-3 hover:bg-[#F6F9FA]">
               <span className="min-w-0">
@@ -104,11 +112,7 @@ export default function JelajahiPage() {
         {!hasil.length && <li className="px-4 py-8 text-center text-[13px] text-[#64748B]">Tidak ada kabupaten yang cocok.</li>}
       </ul>
 
-      {hasil.length > tampil && (
-        <button type="button" onClick={() => setTampil((t) => t + PAGE_SIZE)} className="mx-auto mt-4 block rounded-lg border border-[#D5DEE5] bg-white px-4 py-2.5 text-[14px] font-semibold text-[#142B3B] hover:bg-[#F1F5F8]">
-          Tampilkan {Math.min(PAGE_SIZE, hasil.length - tampil)} lagi
-        </button>
-      )}
+      <Halaman ke={hal} jumlah={jumlahHalaman} pindah={keHalaman} />
       <p className="mt-6 text-[12px] leading-5 text-[#7A8C9B]">
         Persen = produksi pangan dibanding kebutuhan penduduk, menurut ramalan FSVA 2027. Untuk {semua.filter(({ k }) => !k.diramal).length} kabupaten yang tidak diramal, angkanya dari data resmi FSVA 2026.
       </p>

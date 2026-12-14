@@ -3,7 +3,7 @@
   "short_name": "PANGNUSA",
   "description": "Ramalan kecukupan produksi pangan kabupaten di Indonesia.",
   "lang": "id",
-  "start_url": "/",
+  "start_url": "/daerahku",
   "scope": "/",
   "display": "standalone",
   "background_color": "#F6F8FA",

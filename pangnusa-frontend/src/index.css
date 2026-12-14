@@ -34,3 +34,7 @@ body { overflow-x: hidden; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* Muncul bertahap saat halaman dibuka (halaman pilih daerah). */
+@keyframes naik { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.muncul { animation: naik .5s ease-out both; }
