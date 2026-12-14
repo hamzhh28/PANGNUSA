@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'react'
-import { LocateFixed, Search, Sprout } from 'lucide-react'
+import { LocateFixed, Search } from 'lucide-react'
 import { Link, useNavigate } from 'react-router'
 import Halaman from '../components/Halaman'
 import { useNcprData, type NCPRKabupaten } from '../data/ncpr'
@@ -83,11 +83,11 @@ export default function PilihPage() {
   return (
     <div className="min-h-screen bg-[#F6F8FA] text-[#1E293B]">
       <header className="relative overflow-hidden bg-gradient-to-br from-[#0A8C99] via-[#087F8C] to-[#0B5560] text-white">
-        <Sprout size={190} strokeWidth={1} aria-hidden="true" className="absolute -right-8 top-6 text-white/10" />
+        <img src="/logo.png" alt="" className="pointer-events-none absolute -right-12 top-10 w-56 opacity-10 brightness-0 invert" />
         <div className="relative mx-auto max-w-[560px] px-5 pt-6 pb-24">
           <div className="flex items-center justify-between">
             <p className="flex items-center gap-2 text-[17px] font-bold tracking-wide">
-              <Sprout size={22} aria-hidden="true" /> PANGNUSA
+              <span className="grid size-9 place-items-center rounded-xl bg-white"><img src="/logo.png" alt="" className="size-7" /></span> PANGNUSA
             </p>
             {sudahPilih && <Link to="/daerahku" className="text-[13px] font-semibold text-white/90 hover:underline">Batal</Link>}
           </div>
