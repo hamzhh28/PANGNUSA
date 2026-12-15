@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Calculator, House, Info, Search } from 'lucide-react'
+import { ArrowLeftRight, Calculator, House, Info, Search } from 'lucide-react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import { useNcprData } from './data/ncpr'
 import { useDaerahku } from './data/daerah'
@@ -43,8 +43,9 @@ export default function AppLayout() {
             ))}
           </nav>
           {daerah && (
-            <Link to="/" className="ml-auto max-w-[55%] truncate rounded-lg border border-[#D5DEE5] px-3 py-1.5 text-[13px] font-semibold text-[#142B3B] hover:bg-[#F1F5F8]">
-              {daerah.nama} · ganti
+            <Link to="/" aria-label="Ganti daerah" className="ml-auto flex max-w-[55%] items-center gap-2 rounded-lg border border-[#D5DEE5] px-3 py-1.5 text-[13px] font-semibold text-[#142B3B] hover:bg-[#F1F5F8]">
+              <span className="truncate">{daerah.nama}</span>
+              <ArrowLeftRight size={14} className="shrink-0" aria-hidden="true" />
             </Link>
           )}
         </div>
