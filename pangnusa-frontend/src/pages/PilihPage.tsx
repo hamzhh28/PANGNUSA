@@ -36,7 +36,6 @@ async function wilayahDi(bujur: number, lintang: number) {
 
 export default function PilihPage() {
   const { data, loading, error } = useNcprData()
-  const sudahPilih = useDaerahku() !== null
   const navigate = useNavigate()
   const [cari, setCari] = useState('')
   const [pesanLokasi, setPesanLokasi] = useState<string | null>(null)
