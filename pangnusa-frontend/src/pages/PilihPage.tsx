@@ -3,7 +3,7 @@ import { LocateFixed, Search } from 'lucide-react'
 import { Link, useNavigate } from 'react-router'
 import Halaman from '../components/Halaman'
 import { useNcprData, type NCPRKabupaten } from '../data/ncpr'
-import { formatKecukupan, ncprUtama, simpanDaerahku, STATUS_AWAM, statusAwam, useDaerahku, type StatusAwam } from '../data/daerah'
+import { formatKecukupan, ncprUtama, simpanDaerahku, STATUS_AWAM, statusAwam, type StatusAwam } from '../data/daerah'
 
 const PER_HALAMAN = 10
 
@@ -88,7 +88,6 @@ export default function PilihPage() {
             <p className="flex items-center gap-2 text-[17px] font-bold tracking-wide">
               <span className="grid size-9 place-items-center rounded-xl bg-white"><img src="/logo.png" alt="" className="size-7" /></span> PANGNUSA
             </p>
-            {sudahPilih && <Link to="/daerahku" className="text-[13px] font-semibold text-white/90 hover:underline">Batal</Link>}
           </div>
           <p className="muncul mt-10 inline-block rounded-full bg-white/15 px-3 py-1 text-[12px] font-semibold tracking-wide">
             Ramalan {data.meta.edisi_ramalan}
