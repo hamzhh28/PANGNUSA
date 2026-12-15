@@ -83,7 +83,7 @@ export default function PilihPage() {
   return (
     <div className="min-h-screen bg-[#F6F8FA] text-[#1E293B]">
       <header className="relative overflow-hidden bg-gradient-to-br from-[#0A6B5D] via-[#06594D] to-[#03463B] text-white">
-        <img src="/logo.png" alt="" className="pointer-events-none absolute -right-12 top-10 w-56 opacity-10 brightness-0 invert" />
+        <img src="/logo-siluet.png" alt="" className="pointer-events-none absolute -right-12 top-10 w-56 opacity-10 brightness-0 invert" />
         <div className="relative mx-auto max-w-[560px] px-5 pt-6 pb-24">
           <div className="flex items-center justify-between">
             <p className="flex items-center gap-2 text-[17px] font-bold tracking-wide">
