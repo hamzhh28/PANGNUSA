@@ -3,11 +3,7 @@ name: Cek rilis FSVA
 # Seminggu sekali mengecek apakah FSVA edisi baru sudah rilis di fsva.badanpangan.go.id.
 # Kalau sudah, dibuat satu Issue sebagai pemberitahuan. Dataset, ramalan, dan website tidak diubah.
 # Produksi Januari-April tetap diambil dari laptop, karena situs BDSP menolak server GitHub (403).
-#
-# Sebagian server GitHub (sekitar 1 dari 10) tidak bisa membuka situs FSVA. Kalau gagal karena itu, cukup Re-run jobs atau tunggu minggu berikutnya; itu juga alasan jadwalnya mingguan, bukan bulanan.
-#
-# File ini berdiri sendiri: bisa disalin ke repo PANGNUSA di lokasi yang sama tanpa diubah.
-# Untuk mencoba pemberitahuannya: tab Actions > Cek rilis FSVA > Run workflow, isi edisi 2026.
+
 on:
   schedule:
     - cron: "17 2 * * 1"   # tiap Senin, 09.17 WIB
